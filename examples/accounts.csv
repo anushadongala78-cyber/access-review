@@ -1,0 +1,6 @@
+account,role,permission
+demo-a,analyst,report:read
+demo-a,analyst,case:delete
+demo-b,reader,report:read
+demo-c,retired-role,case:annotate
+demo-d,guest,
