@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "account": "demo-a",
+      "permission": "case:delete",
+      "status": "extra"
+    },
+    {
+      "account": "demo-a",
+      "permission": "case:annotate",
+      "status": "missing"
+    },
+    {
+      "account": "demo-c",
+      "role": "retired-role",
+      "status": "unknown_role"
+    }
+  ]
+}
