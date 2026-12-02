@@ -21,6 +21,7 @@ def review(policy, lines):
         raise ValueError('expected account, role, and permission columns')
     assignments = defaultdict(set)
     roles_by_account = {}
+    empty_accounts = set()
     for row in reader:
         if None in row or any(value is None for value in row.values()):
             raise ValueError(f'line {reader.line_num}: unexpected column count')
@@ -28,8 +29,12 @@ def review(policy, lines):
         if not account or not role or roles_by_account.get(account, role) != role:
             raise ValueError(f'line {reader.line_num}: expected one consistent role per account')
         roles_by_account[account] = role
+        if (permission and account in empty_accounts) or (not permission and assignments[account]):
+            raise ValueError(f'line {reader.line_num}: empty row conflicts with a permission assignment')
         if permission:
             assignments[account].add(permission)
+        else:
+            empty_accounts.add(account)
     findings = []
     for account, role in sorted(roles_by_account.items()):
         if role not in policy:
