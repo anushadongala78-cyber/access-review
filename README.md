@@ -8,3 +8,5 @@ python -B -m unittest discover -v
 ```
 
 The policy is a JSON object mapping role names to lists of permission names. The export has `account`, `role`, and `permission` columns, with one row per assignment. A blank permission represents an account with no assignments. Exit status `1` means findings are present, `2` means the input is invalid, and `0` means it matches. A reviewer should check approved exceptions and current job duties before deciding how to handle a finding.
+
+Use `--summary` to include counts by finding status.
