@@ -1,7 +1,7 @@
 """Report differences between a synthetic entitlement export and role policy."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
@@ -46,6 +46,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('policy', type=Path)
     parser.add_argument('assignments', type=Path)
+    parser.add_argument('--summary', action='store_true', help='include counts by finding status')
     args = parser.parse_args()
     try:
         policy = json.loads(args.policy.read_text(encoding='utf-8-sig'))
@@ -54,7 +55,10 @@ def main():
     except (OSError, ValueError, csv.Error) as error:
         print(f'access-review: {error}', file=sys.stderr)
         return 2
-    print(json.dumps({'findings': findings}, indent=2))
+    report = {'findings': findings}
+    if args.summary:
+        report['counts'] = dict(sorted(Counter(item['status'] for item in findings).items()))
+    print(json.dumps(report, indent=2))
     return int(bool(findings))
 
 
