@@ -42,13 +42,22 @@ def review(policy, lines):
     return findings
 
 
+def unique_policy_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate role policy key")
+        result[key] = value
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('policy', type=Path)
     parser.add_argument('assignments', type=Path)
     args = parser.parse_args()
     try:
-        policy = json.loads(args.policy.read_text(encoding='utf-8-sig'))
+        policy = json.loads(args.policy.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_policy_fields)
         with args.assignments.open(encoding='utf-8-sig', newline='') as export:
             findings = review(policy, export)
     except (OSError, ValueError, csv.Error) as error:
