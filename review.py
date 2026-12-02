@@ -10,8 +10,9 @@ import sys
 
 def review(policy, lines):
     if not isinstance(policy, dict) or not policy or any(
-        not role.strip() or not isinstance(permissions, list) or
-        any(not isinstance(permission, str) or not permission.strip() for permission in permissions)
+        not isinstance(role, str) or not role or role != role.strip() or not isinstance(permissions, list) or
+        any(not isinstance(permission, str) or not permission or permission != permission.strip()
+            for permission in permissions)
         for role, permissions in policy.items()
     ):
         raise ValueError('expected a nonempty policy mapping roles to lists of permission names')
